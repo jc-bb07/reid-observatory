@@ -2230,11 +2230,11 @@ const OBS = {
   "crownDeps": {
    "actual": {
     "iom": 362434.0,
-    "jsy": 335900.0,
+    "jsy": 333362.0,
     "gsy": 242026.0,
     "year": "2024-25 (IoM/NHS England) / 2024 (Jersey/Guernsey)",
     "src": "IoM: manx-care-annual-report-2024-25_compressed.pdf; Jersey: P.A.C.3/2025; Guernsey: States of Guernsey Budget 2024",
-    "notes": "IoM: Manx Care outturn 2024-25. Jersey: HCJ net revenue expenditure 2024 (PAC report). Guernsey: HSC actual 2024. UK nations: not yet extracted. CAVEAT: Jersey figure includes depreciation; comparability unconfirmed."
+    "notes": "IoM: Manx Care outturn 2024-25. Jersey: HCJ net revenue expenditure 2024 (PAC report). Guernsey: HSC actual 2024. UK nations: not yet extracted. Jersey is before depreciation (£335.9m including it)."
    },
    "budget": {
     "iom": 347000.0,
@@ -2463,7 +2463,7 @@ const OBS = {
    {
     "jur": "jsy",
     "flag": "Recurring overspend against approved budget",
-    "detail": "2023: £32.5m deficit. 2024: £28–29m reserve draw; net revenue expenditure £335.9m vs £286.2m original allocation. 2025: £14m reserve draw.",
+    "detail": "2023: £32.5m deficit. 2024: £28–29m reserve draw; net revenue expenditure £333.4m vs £286.2m original allocation (before depreciation). 2025: £14m reserve draw.",
     "src": "States of Jersey Annual Reports / P.A.C.3/2025 (via benchmarking gap register)"
    },
    {
@@ -3005,7 +3005,7 @@ const OBS = {
      "wal": "not_published",
      "sco": "not_published"
     },
-    "notes": "IoM: £362.4m / ~84k = ~£4,314/capita (DERIVED; population approximate). Jersey HCJ-only: £335.9m / 104,540 = £3,215/capita (DERIVED); COFOG total: £515.7m / 104,540 = £4,933/capita (DERIVED). Neither published directly. Guernsey: population unverified (gov.gg blocked)."
+    "notes": "IoM: £362.4m / ~84k = ~£4,314/capita (DERIVED; population approximate). Jersey HCJ-only: £333.4m / 104,540 = £3,189/capita (DERIVED, before depreciation); COFOG total: £515.7m / 104,540 = £4,933/capita (DERIVED). Neither published directly. Guernsey: population unverified (gov.gg blocked)."
    },
    {
     "metric": "Capital vs operating health spend (separated)",
@@ -7231,7 +7231,7 @@ Object.assign(OBS, {
    },
    "tertiary": {
     "headline": "Off-island referrals — scrutiny metric only",
-    "detail": "The contract KPI tracks \"off-island referrals requiring further scrutiny\" (9/month vs target 0), but no published tertiary spend or volume figures were found — a gap.",
+    "detail": "The contract KPI tracks \"off-island referrals requiring further scrutiny\" (9/month vs target 0), and £19.6m was spent on off-island care in 2025, up 9% on 2024 (Guernsey Press, 24 Jul 2026). No volume figures found.",
     "src": "Guernsey Secondary Healthcare Contract KPIs 2024 · gap register"
    }
   },
@@ -8826,7 +8826,8 @@ Object.assign(OBS, {
       "label": "Extra approved in-year",
       "v": 15.61,
       "src": "DERIVED: outturn £362.434m − budget £346.823m; AR cites £15.3m supplementary position for £15.6m operational deficit",
-      "note": "Requires Tynwald supplementary vote."
+      "note": "Requires Tynwald supplementary vote.",
+      "hot": true
      },
      {
       "id": "own",
@@ -8977,15 +8978,15 @@ Object.assign(OBS, {
      {
       "id": "reserves",
       "label": "In-year reserve allocations",
-      "v": 49.7,
-      "src": "DERIVED: NRE £335.9m − original £286.2m; ARA notes ~£47m reserves allocated in-year (revised budget £333.4m)",
+      "v": 47.16,
+      "src": "DERIVED: NRE £333.362m − original £286.2m, both before depreciation (revised budget £333.4m)",
       "hot": true
      }
     ],
     "pool": {
      "label": "Net revenue expenditure",
-     "v": 335.9,
-     "src": "P.A.C.3/2025 Table 1 (incl. depreciation — comparability caveat)"
+     "v": 333.36,
+     "src": "States of Jersey ARA 2025, Annex 1 (2024 actual £333.362m, before depreciation); £335.9m incl. depreciation"
     },
     "spends": [
      {
@@ -8998,13 +8999,13 @@ Object.assign(OBS, {
      {
       "id": "restj",
       "label": "HCJ services (no published category split)",
-      "v": 333.5,
+      "v": 330.96,
       "src": "DERIVED remainder — full COFOG health total is £515.7m incl. GP subsidies & public health"
      }
     ],
     "annotations": [
      "Pattern: 2023 £32.5m deficit · 2024 £28–29m reserve draw · 2025 £14m reserve draw (States ARAs via gap register).",
-     "FRP savings £6.75m recurrent delivered 2024; £13.1m vs £9.4m target 2025 (benchmark explorer CIP table)."
+     "FRP savings £6.75m recurrent delivered 2024; £11.5m vs £8m target 2025 (States of Jersey ARA 2025, Annex 1)."
     ]
    },
    "gsy": {

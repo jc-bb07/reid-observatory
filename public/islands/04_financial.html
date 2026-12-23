@@ -2188,14 +2188,14 @@ const OBS = {
   "crownDeps": {
    "actual": {
     "iom": 362434.0,
-    "jsy": 335900.0,
+    "jsy": 333362.0,
     "gsy": 242026.0,
     "year": "2024-25 (IoM/NHS England) / 2024 (Jersey/Guernsey)",
     "src": "IoM: manx-care-annual-report-2024-25_compressed.pdf; Jersey: P.A.C.3/2025; Guernsey: States of Guernsey Budget 2024",
-    "notes": "IoM: Manx Care outturn 2024-25. Jersey: HCJ net revenue expenditure 2024 (PAC report). Guernsey: HSC actual 2024. UK nations: not yet extracted. CAVEAT: Jersey figure includes depreciation; comparability unconfirmed."
+    "notes": "IoM: Manx Care outturn 2024-25. Jersey: HCJ net revenue expenditure 2024 (PAC report). Guernsey: HSC actual 2024. UK nations: not yet extracted. Jersey is before depreciation (£335.9m including it)."
    },
    "budget": {
-    "iom": 347000.0,
+    "iom": 346823.0,
     "jsy": 286200.0,
     "gsy": 234822.0,
     "year": "2024-25 (IoM) / 2024 (Jersey/Guernsey)",
@@ -2421,7 +2421,7 @@ const OBS = {
    {
     "jur": "jsy",
     "flag": "Recurring overspend against approved budget",
-    "detail": "2023: £32.5m deficit. 2024: £28–29m reserve draw; net revenue expenditure £335.9m vs £286.2m original allocation. 2025: £14m reserve draw.",
+    "detail": "2023: £32.5m deficit. 2024: £28–29m reserve draw; net revenue expenditure £333.4m vs £286.2m original allocation (before depreciation). 2025: £14m reserve draw.",
     "src": "States of Jersey Annual Reports / P.A.C.3/2025 (via benchmarking gap register)"
    },
    {
@@ -2963,7 +2963,7 @@ const OBS = {
      "wal": "not_published",
      "sco": "not_published"
     },
-    "notes": "IoM: £362.4m / ~84k = ~£4,314/capita (DERIVED; population approximate). Jersey HCJ-only: £335.9m / 104,540 = £3,215/capita (DERIVED); COFOG total: £515.7m / 104,540 = £4,933/capita (DERIVED). Neither published directly. Guernsey: population unverified (gov.gg blocked)."
+    "notes": "IoM: £362.4m / ~84k = ~£4,314/capita (DERIVED; population approximate). Jersey HCJ-only: £333.4m / 104,540 = £3,189/capita (DERIVED, before depreciation); COFOG total: £515.7m / 104,540 = £4,933/capita (DERIVED). Neither published directly. Guernsey: population unverified (gov.gg blocked)."
    },
    {
     "metric": "Capital vs operating health spend (separated)",
@@ -7189,7 +7189,7 @@ Object.assign(OBS, {
    },
    "tertiary": {
     "headline": "Off-island referrals — scrutiny metric only",
-    "detail": "The contract KPI tracks \"off-island referrals requiring further scrutiny\" (9/month vs target 0), but no published tertiary spend or volume figures were found — a gap.",
+    "detail": "The contract KPI tracks \"off-island referrals requiring further scrutiny\" (9/month vs target 0), and £19.6m was spent on off-island care in 2025, up 9% on 2024 (Guernsey Press, 24 Jul 2026). No volume figures found.",
     "src": "Guernsey Secondary Healthcare Contract KPIs 2024 · gap register"
    }
   },
@@ -8784,7 +8784,8 @@ Object.assign(OBS, {
       "label": "Extra approved in-year",
       "v": 15.61,
       "src": "DERIVED: outturn £362.434m − budget £346.823m; AR cites £15.3m supplementary position for £15.6m operational deficit",
-      "note": "Requires Tynwald supplementary vote."
+      "note": "Requires Tynwald supplementary vote.",
+      "hot": true
      },
      {
       "id": "own",
@@ -8935,15 +8936,15 @@ Object.assign(OBS, {
      {
       "id": "reserves",
       "label": "In-year reserve allocations",
-      "v": 49.7,
-      "src": "DERIVED: NRE £335.9m − original £286.2m; ARA notes ~£47m reserves allocated in-year (revised budget £333.4m)",
+      "v": 47.16,
+      "src": "DERIVED: NRE £333.362m − original £286.2m, both before depreciation (revised budget £333.4m)",
       "hot": true
      }
     ],
     "pool": {
      "label": "Net revenue expenditure",
-     "v": 335.9,
-     "src": "P.A.C.3/2025 Table 1 (incl. depreciation — comparability caveat)"
+     "v": 333.36,
+     "src": "States of Jersey ARA 2025, Annex 1 (2024 actual £333.362m, before depreciation); £335.9m incl. depreciation"
     },
     "spends": [
      {
@@ -8956,13 +8957,13 @@ Object.assign(OBS, {
      {
       "id": "restj",
       "label": "HCJ services (no published category split)",
-      "v": 333.5,
+      "v": 330.96,
       "src": "DERIVED remainder — full COFOG health total is £515.7m incl. GP subsidies & public health"
      }
     ],
     "annotations": [
      "Pattern: 2023 £32.5m deficit · 2024 £28–29m reserve draw · 2025 £14m reserve draw (States ARAs via gap register).",
-     "FRP savings £6.75m recurrent delivered 2024; £13.1m vs £9.4m target 2025 (benchmark explorer CIP table)."
+     "FRP savings £6.75m recurrent delivered 2024; £11.5m vs £8m target 2025 (States of Jersey ARA 2025, Annex 1)."
     ]
    },
    "gsy": {
@@ -9958,7 +9959,7 @@ function drawCharts() {
         y: { ticks: { color: c.tick, font: { size: 10 }, callback: function(v) { return '£' + v + 'm'; } }, grid: { color: c.grid } } }
     }
   }));
-  document.getElementById('cdNote').innerHTML = 'IoM outturn £362.4m vs £347m budget (+4.4%); Jersey net revenue expenditure £335.9m vs £286.2m original allocation (+17.4%); Guernsey £242.0m vs £234.8m (+3.1%). <b>Caveat:</b> Jersey figure includes depreciation — comparability unconfirmed (flagged in source). Sources: ' + esc(cd.actual.src) + ' · ' + esc((cd.actual.notes || '').slice(0, 160)) + '…';
+  document.getElementById('cdNote').innerHTML = 'IoM outturn £362.4m vs £346.8m budget (+4.5%); Jersey net revenue expenditure £333.4m vs £286.2m original allocation (+16.5%); Guernsey £242.0m vs £234.8m (+3.1%). <b>Basis:</b> Jersey is before depreciation, matching its original budget; including depreciation, outturn was £335.9m. Sources: ' + esc(cd.actual.src) + ' · ' + esc((cd.actual.notes || '').slice(0, 160)) + '…';
 
   var savTarget = [4.482, 4.0];
   var savRecurring = [0.593, 2.88];
@@ -10020,7 +10021,7 @@ function renderPerCapita() {
   var cd = OBS.finance.crownDeps;
   var rows = [
     { id: 'iom', bud: cd.budget.iom, out: cd.actual.iom, basis: 'Manx Care operational, 2024-25', src: 'Manx Care AR 2024-25 / DHSC Assessment' },
-    { id: 'jsy', bud: cd.budget.jsy, out: cd.actual.jsy, basis: 'HCJ net revenue expenditure 2024 — includes depreciation, comparability unconfirmed', src: 'P.A.C.3/2025' },
+    { id: 'jsy', bud: cd.budget.jsy, out: cd.actual.jsy, basis: 'HCJ net revenue expenditure 2024, before depreciation', src: 'States of Jersey ARA 2025, Annex 1' },
     { id: 'gsy', bud: cd.budget.gsy, out: cd.actual.gsy, basis: 'HSC actual 2024', src: 'States of Guernsey Budget 2024' },
     { id: 'shl', bud: 84594, out: 84578, basis: 'core revenue resource limit vs core revenue expenditure, 2024-25', src: 'Audit Scotland AAR 2024/25' },
     { id: 'ork', bud: null, out: null, basis: 'only "total expenditure" (£132m) published — basis not comparable; core outturn to extract', src: 'KPMG AAR 2024/25' },
@@ -10166,7 +10167,7 @@ function renderSankey(jid) {
 function renderPots() {
   var rows = SK_ORDER.map(function(jid) {
     var J = OBS.sankey.jurs[jid], j = JUR[jid];
-    var orig = J.sources.filter(function(s) { return !s.hot; }).reduce(function(a, s) { return a + s.v; }, 0);
+    var orig = J.sources.filter(function(s) { return !s.hot && s.id !== 'own'; }).reduce(function(a, s) { return a + s.v; }, 0);
     var extra = J.sources.filter(function(s) { return s.hot; }).reduce(function(a, s) { return a + s.v; }, 0);
     var pct = (extra / orig * 100);
     return '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--border);cursor:pointer;" onclick="obsSetJur(\'' + jid + '\')" title="click to show this island\'s flow diagram">' +
@@ -10177,7 +10178,7 @@ function renderPots() {
       '<div class="num" style="min-width:200px;text-align:right;font-family:\'JetBrains Mono\',monospace;font-size:11px;">£' + orig.toFixed(1) + 'm <span style="color:var(--orange);font-weight:700;">+£' + extra.toFixed(1) + 'm</span> <span style="color:var(--muted)">(+' + pct.toFixed(1) + '%)</span></div></div>';
   }).join('');
   document.getElementById('potCompare').innerHTML = rows +
-    '<div style="font-size:10px;color:var(--muted);padding-top:8px;">Solid bar = planned/original funding (to scale, £m ÷ 4 px, capped) · <span style="color:var(--orange)">orange = money that arrived through the side door</span> (supplementary vote / late allocations / brokerage / reserve draws / overspend funding). Percentages of original budget: click any row to load its flow diagram above. Guernsey +3.1% is the smallest — and the least documented.</div>';
+    '<div style="font-size:10px;color:var(--muted);padding-top:8px;">Solid bar = planned/original funding (to scale, £m ÷ 4 px, capped) · <span style="color:var(--orange)">orange = money that arrived through the side door</span> (supplementary vote / late allocations / brokerage / reserve draws / overspend funding). Percentages of original budget: click any row to load its flow diagram above. Isle of Man is shown net of Manx Care\'s own income (£17.6m), to match the others. Orkney (+3.0%) and Guernsey (+3.1%) are the smallest; Guernsey\'s is the least documented.</div>';
 }
 
 function obsOnJurSankey(id) {
